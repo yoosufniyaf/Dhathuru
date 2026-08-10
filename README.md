@@ -1,52 +1,26 @@
 # Dhathuru
 
-Dhathuru is an original Maldives-focused ride-hailing MVP inspired by the general flow of modern ride apps. It does **not** copy Bolt source code or branding.
+Split deployment version of the Dhathuru Maldives ride-hailing MVP.
 
-## Included
-- Dhathuru branding
-- Live OpenStreetMap/Leaflet map centered on Malé, Hulhumalé and Velana International Airport
-- Local Maldives pickup/destination search
-- Dhathuru Mini, Comfort and XL ride choices
-- Fare, ETA and distance estimates in MVR
-- Ride booking and simulated driver/ride progression
-- Driver details, trip code and cancellation
-- Trips/history
-- Wallet/payment UI
-- Profile + rider/driver mode switch
-- Driver dashboard with online/offline mode, daily earnings, trips and rating
-- Maldives +960 demo login/OTP screen
-- Responsive mobile-first layout
-- Built-in Node.js backend/API
-- No npm packages required
+## Structure
 
-## Run
-Requires Node.js 18+.
+- `frontend/` — deploy to Vercel
+- `backend/` — deploy to Koyeb
+
+## Local development
+
+Start the API:
 
 ```bash
-cd dhathuru-app
+cd backend
 npm start
 ```
 
-Then open:
+Serve `frontend/` with any static web server. `frontend/config.js` points to `http://localhost:4000` by default.
 
-```text
-http://localhost:4000
-```
+## Production
 
-On the demo login, enter any 7-digit Maldives number and then any 4-digit OTP.
-
-## Important production upgrades
-This is a functional MVP/demo, not a production transport platform. Before real customers use it, add:
-- real SMS/OTP authentication
-- PostgreSQL/Supabase or another production database
-- real driver and passenger accounts
-- live driver GPS updates via WebSockets
-- proper road routing/directions rather than straight-line demo routing
-- BML/card/payment gateway integration
-- push notifications
-- driver identity, vehicle and document verification
-- admin dashboard and dispatch tools
-- rate limiting, audit logs, secure session handling and abuse prevention
-- production maps/route provider terms and API keys as needed
-
-The map tiles are loaded from OpenStreetMap via Leaflet CDN, so the browser needs internet access for the map.
+1. Deploy `backend/` to Koyeb.
+2. Copy the Koyeb service URL into `frontend/config.js`.
+3. Deploy `frontend/` to Vercel.
+4. Set `FRONTEND_URL` on Koyeb to your final Vercel/custom domain URL to restrict CORS.
